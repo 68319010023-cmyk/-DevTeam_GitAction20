@@ -28,58 +28,58 @@
     <div class="form-card">
       <h2>ฟอร์มสมัครงานวิ่ง</h2>
 
-      <form action="#" method="post" class="register-form">
+      <form action="save.php" method="post" class="register-form">
         <div class="form-group">
           <label for="idcard">เลขบัตรประชาชน (13 หลัก)</label>
-          <input id="idcard" type="text" maxlength="13" placeholder="x-xxxx-xxxxx-xx-x">
+          <input id="idcard" name="idcard" type="text" maxlength="13" placeholder="x-xxxx-xxxxx-xx-x" required>
         </div>
 
         <div class="form-row-inline">
           <div class="form-group prefix-col">
             <label for="prefix">คำนำหน้า</label>
-            <select id="prefix">
+            <select id="prefix" name="prefix" required>
               <option value="">เลือก</option>
-              <option>นาย</option>
-              <option>นาง</option>
-              <option>นางสาว</option>
+              <option value="นาย">นาย</option>
+              <option value="นาง">นาง</option>
+              <option value="นางสาว">นางสาว</option>
             </select>
           </div>
           <div class="form-group name-col">
             <label for="fullname">ชื่อ-นามสกุล</label>
-            <input id="fullname" type="text" placeholder="กรุณาระบุชื่อ-นามสกุล">
+            <input id="fullname" name="fullname" type="text" placeholder="กรุณาระบุชื่อ-นามสกุล" required>
           </div>
         </div>
 
         <div class="form-group">
           <label for="phone">เบอร์โทรศัพท์</label>
-          <input id="phone" type="tel" placeholder="กรุณากรอกเบอร์โทรศัพท์">
+          <input id="phone" name="phone" type="tel" placeholder="กรุณากรอกเบอร์โทรศัพท์" required>
         </div>
 
         <div class="form-group">
           <label for="distance">ประเภทที่สมัคร</label>
-          <select id="distance">
+          <select id="distance" name="distance" required>
             <option value="">--กรุณาเลือกประเภทการวิ่ง--</option>
-            <option>3 กิโลเมตร (Fun Run)</option>
-            <option>5 กิโลเมตร (Mini Run)</option>
-            <option>10 กิโลเมตร (Mini Marathon)</option>
+            <option value="3 กิโลเมตร">3 กิโลเมตร (Fun Run)</option>
+            <option value="5 กิโลเมตร">5 กิโลเมตร (Mini Run)</option>
+            <option value="10 กิโลเมตร">10 กิโลเมตร (Mini Marathon)</option>
           </select>
         </div>
 
         <div class="form-group">
           <label for="shirt">ขนาดเสื้อ</label>
-          <select id="shirt">
+          <select id="shirt" name="shirt" required>
             <option value="">--กรุณาเลือกขนาดเสื้อ--</option>
-            <option>S</option>
-            <option>M</option>
-            <option>L</option>
-            <option>XL</option>
-            <option>2XL</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="2XL">2XL</option>
           </select>
         </div>
 
         <div class="form-group">
           <label for="regdate">วันที่สมัคร</label>
-          <input id="regdate" type="datetime-local">
+          <input id="regdate" name="regdate" type="datetime-local" required>
         </div>
 
         <button type="submit" class="btn-submit">บันทึกข้อมูลการสมัคร</button>

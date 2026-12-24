@@ -27,16 +27,16 @@
   <main class="container">
     <div class="header-row">
       <h2>รายชื่อผู้สมัครวิ่ง</h2>
-      <div class="toolbar">
-        <select class="filter-select" aria-label="ค้นหาด้วย">
-          <option>-- กรุณาเลือก --</option>
-          <option>ชื่อ</option>
-          <option>เลขบัตร</option>
+      <form action="list.php" method="get" class="toolbar">
+        <select name="field" class="filter-select" aria-label="ค้นหาด้วย">
+          <option value="">-- กรุณาเลือก --</option>
+          <option value="fullname">ชื่อ</option>
+          <option value="idcard">เลขบัตร</option>
         </select>
-        <input type="text" class="search-input" placeholder="ชื่อ หรือเลขบัตร">
-        <button type="button" class="btn-search">Search</button>
+        <input type="text" name="q" class="search-input" placeholder="ชื่อ หรือเลขบัตร">
+        <button type="submit" class="btn-search">Search</button>
         <a href="register.html" class="btn-add">+ เพิ่มผู้สมัครใหม่</a>
-      </div>
+      </form>
     </div>
 
     <div class="table-wrap">
@@ -65,8 +65,8 @@
             <td>2XL</td>
             <td>10 กิโลเมตร</td>
             <td>2026-01-17 15:59</td>
-            <td><span class="badge-edit">แก้ไข</span></td>
-            <td><span class="badge-del">ลบ</span></td>
+            <td><a href="edit.php?id=1" class="badge-edit">แก้ไข</a></td>
+            <td><a href="delete.php?id=1" class="badge-del" onclick="return confirm('ยืนยันการลบรายชื่อนี้?');">ลบ</a></td>
           </tr>
           <tr>
             <td>2</td>
@@ -77,8 +77,8 @@
             <td>XL</td>
             <td>5 กิโลเมตร</td>
             <td>2026-01-29 04:37</td>
-            <td><span class="badge-edit">แก้ไข</span></td>
-            <td><span class="badge-del">ลบ</span></td>
+            <td><a href="edit.php?id=2" class="badge-edit">แก้ไข</a></td>
+            <td><a href="delete.php?id=2" class="badge-del" onclick="return confirm('ยืนยันการลบรายชื่อนี้?');">ลบ</a></td>
           </tr>
           <tr>
             <td>3</td>
@@ -89,8 +89,8 @@
             <td>S</td>
             <td>3 กิโลเมตร</td>
             <td>2026-12-24 12:41</td>
-            <td><span class="badge-edit">แก้ไข</span></td>
-            <td><span class="badge-del">ลบ</span></td>
+            <td><a href="edit.php?id=3" class="badge-edit">แก้ไข</a></td>
+            <td><a href="delete.php?id=3" class="badge-del" onclick="return confirm('ยืนยันการลบรายชื่อนี้?');">ลบ</a></td>
           </tr>
         </tbody>
       </table>
