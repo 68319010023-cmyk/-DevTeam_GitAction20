@@ -5,36 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ระบบรับสมัครงานวิ่ง | วิทยาลัยอาชีวศึกษาสิงห์บุรี</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
   <link rel="stylesheet" href="styleindex.css">
 </head>
-<body class="shell-body">
-
+<body>
   <header class="navbar">
-    <div class="nav-title">
-      <h1>ระบบรับสมัครงานวิ่ง</h1>
-      <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">RUN</span>
+        <span>สิงห์บุรีมินิมาราธอน</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">หน้าหลัก</a>
+        <a href="register.html" class="nav-link">สมัครวิ่ง</a>
+        <a href="list.html" class="nav-link">รายชื่อผู้สมัคร</a>
+        <a href="summary.html" class="nav-link">สรุปผล</a>
+      </nav>
     </div>
-    <nav class="menu">
-      <a href="register.html" target="contentFrame" class="nav-link active" onclick="setActive(this)">สมัครวิ่ง</a>
-      <a href="list.html" target="contentFrame" class="nav-link" onclick="setActive(this)">รายชื่อผู้สมัคร</a>
-      <a href="summary.html" target="contentFrame" class="nav-link" onclick="setActive(this)">สรุปผล</a>
-      <a href="list.html" target="contentFrame" class="nav-link" onclick="setActive(this)">จัดการสมาชิก</a>
-    </nav>
   </header>
 
-  <main class="frame-wrapper">
-    <iframe name="contentFrame" src="register.html" title="เนื้อหาหลัก" class="content-frame"></iframe>
+  <main class="split-layout">
+    <section class="intro-side">
+      <span class="tag-pill">เปิดรับสมัครออนไลน์แล้ว</span>
+      <h1>วิ่งไปด้วยกัน<br>สุขภาพดีไปด้วยกัน</h1>
+      <p class="intro-desc">
+        ระบบรับสมัครงานวิ่ง วิทยาลัยอาชีวศึกษาสิงห์บุรี ลงทะเบียนง่าย ตรวจสอบรายชื่อและติดตามสถิติผู้สมัครได้แบบครบจบในที่เดียว
+      </p>
+
+      <div class="action-buttons">
+        <a href="register.html" class="btn-primary">ลงทะเบียนสมัครวิ่ง</a>
+        <a href="list.html" class="btn-secondary">ตรวจสอบรายชื่อ</a>
+      </div>
+
+      <div class="distance-pills">
+        <div class="dist-item">
+          <strong>3 KM</strong>
+          <span>Fun Run</span>
+        </div>
+        <div class="dist-item">
+          <strong>5 KM</strong>
+          <span>Mini Run</span>
+        </div>
+        <div class="dist-item">
+          <strong>10 KM</strong>
+          <span>Mini Marathon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-side">
+      <a href="register.html" class="stack-card">
+        <div class="stack-icon icon-plum">01</div>
+        <div class="stack-info">
+          <h3>ฟอร์มสมัครงานวิ่ง</h3>
+          <p>กรอกข้อมูล เลือกระยะทาง และขนาดเสื้อ</p>
+        </div>
+        <span class="stack-arrow">→</span>
+      </a>
+
+      <a href="list.html" class="stack-card">
+        <div class="stack-icon icon-rose">02</div>
+        <div class="stack-info">
+          <h3>รายชื่อผู้สมัครทั้งหมด</h3>
+          <p>ค้นหาและตรวจสอบข้อมูลผู้เข้าร่วมงาน</p>
+        </div>
+        <span class="stack-arrow">→</span>
+      </a>
+
+      <a href="summary.html" class="stack-card">
+        <div class="stack-icon icon-orchid">03</div>
+        <div class="stack-info">
+          <h3>แดชบอร์ดสรุปสถิติ</h3>
+          <p>ดูยอดผู้สมัครแยกตามประเภทระยะทาง</p>
+        </div>
+        <span class="stack-arrow">→</span>
+      </a>
+    </section>
   </main>
 
   <footer class="footer">
-    <p>© 2026 ระบบรับสมัครงานวิ่ง · วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+    <p>© 2026 DevTeam_GitAction20 | วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
   </footer>
-
-  <script>
-    function setActive(el) {
-      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-      el.classList.add('active');
-    }
-  </script>
 </body>
 </html>
