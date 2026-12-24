@@ -10,7 +10,10 @@
 <body>
   <header class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="brand">🏃 ระบบสมัครงานวิ่ง</a>
+      <a href="index.html" class="brand">
+        <span class="brand-badge">RUN</span>
+        <span>สิงห์บุรีมินิมาราธอน</span>
+      </a>
       <nav class="nav-menu">
         <a href="index.html" class="nav-link active">หน้าหลัก</a>
         <a href="register.html" class="nav-link">สมัครวิ่ง</a>
@@ -20,39 +23,69 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <h1>ยินดีต้อนรับสู่ระบบสมัครงานวิ่ง</h1>
-      <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี — เปิดรับสมัครทั้งระยะ 3 กม., 5 กม. และ 10 กม. สมัครง่าย รวดเร็ว และตรวจสอบสถานะได้ทันที</p>
-      <a href="register.html" class="btn-cta">สมัครวิ่งเลย →</a>
-    </div>
-  </section>
+  <main class="split-layout">
+    <!-- ฝั่งซ้าย: ข้อความหลัก + ปุ่ม + ไฮไลต์ระยะทาง -->
+    <section class="intro-side">
+      <span class="tag-pill">เปิดรับสมัครออนไลน์แล้ว</span>
+      <h1>วิ่งไปด้วยกัน<br>สุขภาพดีไปด้วยกัน</h1>
+      <p class="intro-desc">
+        ระบบรับสมัครงานวิ่ง วิทยาลัยอาชีวศึกษาสิงห์บุรี ลงทะเบียนง่าย ตรวจสอบรายชื่อและติดตามสถิติผู้สมัครได้แบบครบจบในที่เดียว
+      </p>
 
-  <main class="main-section">
-    <h2 class="section-title">เมนูการใช้งาน</h2>
-    <div class="card-grid">
-      <a href="register.html" class="menu-card">
-        <div class="card-icon">📝</div>
-        <h3>ฟอร์มสมัครงานวิ่ง</h3>
-        <p>กรอกข้อมูลส่วนตัว เลือกระยะทาง และขนาดเสื้อเพื่อลงทะเบียนเข้าร่วมงาน</p>
+      <div class="action-buttons">
+        <a href="register.html" class="btn-primary">ลงทะเบียนสมัครวิ่ง</a>
+        <a href="list.html" class="btn-secondary">ตรวจสอบรายชื่อ</a>
+      </div>
+
+      <div class="distance-pills">
+        <div class="dist-item">
+          <strong>3 KM</strong>
+          <span>Fun Run</span>
+        </div>
+        <div class="dist-item">
+          <strong>5 KM</strong>
+          <span>Mini Run</span>
+        </div>
+        <div class="dist-item">
+          <strong>10 KM</strong>
+          <span>Mini Marathon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ฝั่งขวา: เมนูลัดแบบเรียงซ้อนแนวนอน -->
+    <section class="menu-side">
+      <a href="register.html" class="stack-card">
+        <div class="stack-icon icon-teal">01</div>
+        <div class="stack-info">
+          <h3>ฟอร์มสมัครงานวิ่ง</h3>
+          <p>กรอกข้อมูล เลือกระยะทาง และขนาดเสื้อ</p>
+        </div>
+        <span class="stack-arrow">→</span>
       </a>
 
-      <a href="list.html" class="menu-card">
-        <div class="card-icon">📋</div>
-        <h3>รายชื่อผู้สมัคร</h3>
-        <p>ตรวจสอบรายชื่อ ประเภทการวิ่ง และข้อมูลของผู้สมัครทั้งหมดในระบบ</p>
+      <a href="list.html" class="stack-card">
+        <div class="stack-icon icon-blue">02</div>
+        <div class="stack-info">
+          <h3>รายชื่อผู้สมัครทั้งหมด</h3>
+          <p>ค้นหาและตรวจสอบข้อมูลผู้เข้าร่วมงาน</p>
+        </div>
+        <span class="stack-arrow">→</span>
       </a>
 
-      <a href="summary.html" class="menu-card">
-        <div class="card-icon">📊</div>
-        <h3>แดชบอร์ดสรุปผล</h3>
-        <p>ดูภาพรวมจำนวนผู้สมัครแยกตามประเภทระยะทางการวิ่งแบบเข้าใจง่าย</p>
+      <a href="summary.html" class="stack-card">
+        <div class="stack-icon icon-amber">03</div>
+        <div class="stack-info">
+          <h3>แดชบอร์ดสรุปสถิติ</h3>
+          <p>ดูยอดผู้สมัครแยกตามประเภทระยะทาง</p>
+        </div>
+        <span class="stack-arrow">→</span>
       </a>
-    </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <p>© 2026 DevTeam_GitAction20 | ระบบสมัครงานวิ่งออนไลน์</p>
+    <p>© 2026 DevTeam_GitAction20 | วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
   </footer>
 </body>
 </html>
