@@ -28,7 +28,7 @@
     <div class="form-card">
       <h2>ฟอร์มสมัครงานวิ่ง</h2>
 
-      <form action="save.php" method="post" class="register-form">
+      <form id="registerForm" class="register-form">
         <div class="form-group">
           <label for="idcard">เลขบัตรประชาชน (13 หลัก)</label>
           <input id="idcard" name="idcard" type="text" maxlength="13" placeholder="x-xxxx-xxxxx-xx-x" required>
@@ -87,5 +87,64 @@
       </form>
     </div>
   </main>
+
+  <script>
+    const STORAGE_KEY = "run_registrations_v1";
+    const DEFAULT_DATA = [
+      { id: 1, idcard: "123456789020", prefix: "นางสาว", fullname: "ปิยนันท์ พุกมาก", phone: "0845326735", shirt: "2XL", distance: "10 กิโลเมตร", regdate: "2026-01-17 15:59" },
+      { id: 2, idcard: "123456789103", prefix: "นาย", fullname: "ชนาสิน อั๋ววิเศษ", phone: "0989767564", shirt: "XL", distance: "5 กิโลเมตร", regdate: "2026-01-29 04:37" },
+      { id: 3, idcard: "2222222222222", prefix: "นางสาว", fullname: "อาทิตยา ภูชาญ", phone: "0941983365", shirt: "S", distance: "3 กิโลเมตร", regdate: "2026-12-24 12:41" }
+    ];
+
+    function getRows() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
+        return [...DEFAULT_DATA];
+      }
+      try { return JSON.parse(raw); } catch { return [...DEFAULT_DATA]; }
+    }
+
+    const params = new URLSearchParams(location.search);
+    const editId = Number(params.get("edit") || 0);
+    const rows = getRows();
+
+    if (editId) {
+      const target = rows.find(r => r.id === editId);
+      if (target) {
+        document.querySelector(".form-card h2").textContent = "แก้ไขข้อมูลผู้สมัคร";
+        document.querySelector(".btn-submit").textContent = "บันทึกการแก้ไข";
+        idcard.value = target.idcard;
+        prefix.value = target.prefix;
+        fullname.value = target.fullname;
+        phone.value = target.phone;
+        distance.value = target.distance;
+        shirt.value = target.shirt;
+        regdate.value = target.regdate.replace(" ", "T").slice(0, 16);
+      }
+    }
+
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const formattedDate = regdate.value.replace("T", " ");
+      const item = {
+        id: editId || Date.now(),
+        idcard: idcard.value.trim(),
+        prefix: prefix.value,
+        fullname: fullname.value.trim(),
+        phone: phone.value.trim(),
+        distance: distance.value,
+        shirt: shirt.value,
+        regdate: formattedDate
+      };
+
+      const nextRows = editId
+        ? rows.map(r => (r.id === editId ? item : r))
+        : [...rows, item];
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextRows));
+      location.href = "list.html";
+    });
+  </script>
 </body>
 </html>
