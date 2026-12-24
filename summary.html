@@ -27,14 +27,49 @@
   <main class="container">
     <div class="summary-header">
       <h2>ระบบสรุปสถิติการสมัครงานวิ่ง</h2>
-      <p class="subtitle">อัปเดตข้อมูลล่าสุด: 24/12/2026 11:24</p>
+      <p class="subtitle" id="updatedAt">อัปเดตข้อมูลล่าสุด: -</p>
     </div>
     <div class="stats-grid">
-      <div class="stat-box"><h3>ผู้สมัครทั้งหมด</h3><div class="stat-num">7</div><p>รายชื่อ</p></div>
-      <div class="stat-box"><h3>3 กิโลเมตร</h3><div class="stat-num">0</div><p>คน</p></div>
-      <div class="stat-box k5"><h3>5 กิโลเมตร</h3><div class="stat-num">4</div><p>คน</p></div>
-      <div class="stat-box k10"><h3>10 กิโลเมตร</h3><div class="stat-num">3</div><p>คน</p></div>
+      <div class="stat-box"><h3>ผู้สมัครทั้งหมด</h3><div class="stat-num" id="countAll">0</div><p>รายชื่อ</p></div>
+      <div class="stat-box"><h3>3 กิโลเมตร</h3><div class="stat-num" id="count3k">0</div><p>คน</p></div>
+      <div class="stat-box k5"><h3>5 กิโลเมตร</h3><div class="stat-num" id="count5k">0</div><p>คน</p></div>
+      <div class="stat-box k10"><h3>10 กิโลเมตร</h3><div class="stat-num" id="count10k">0</div><p>คน</p></div>
     </div>
   </main>
+
+  <script>
+    const STORAGE_KEY = "run_registrations_v1";
+    const DEFAULT_DATA = [
+      { id: 1, idcard: "123456789020", prefix: "นางสาว", fullname: "ปิยนันท์ พุกมาก", phone: "0845326735", shirt: "2XL", distance: "10 กิโลเมตร", regdate: "2026-01-17 15:59" },
+      { id: 2, idcard: "123456789103", prefix: "นาย", fullname: "ชนาสิน อั๋ววิเศษ", phone: "0989767564", shirt: "XL", distance: "5 กิโลเมตร", regdate: "2026-01-29 04:37" },
+      { id: 3, idcard: "2222222222222", prefix: "นางสาว", fullname: "อาทิตยา ภูชาญ", phone: "0941983365", shirt: "S", distance: "3 กิโลเมตร", regdate: "2026-12-24 12:41" }
+    ];
+
+    function getRows() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return DEFAULT_DATA;
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : DEFAULT_DATA;
+      } catch {
+        return DEFAULT_DATA;
+      }
+    }
+
+    const rows = getRows();
+    const c3 = rows.filter(r => String(r.distance || "").includes("3")).length;
+    const c5 = rows.filter(r => String(r.distance || "").includes("5")).length;
+    const c10 = rows.filter(r => String(r.distance || "").includes("10")).length;
+
+    document.getElementById("countAll").textContent = rows.length;
+    document.getElementById("count3k").textContent = c3;
+    document.getElementById("count5k").textContent = c5;
+    document.getElementById("count10k").textContent = c10;
+
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    document.getElementById("updatedAt").textContent =
+      `อัปเดตข้อมูลล่าสุด: ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  </script>
 </body>
 </html>
