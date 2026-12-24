@@ -2,98 +2,84 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <title>ฟอร์มสมัครงานวิ่ง</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมัครวิ่ง | ระบบรับสมัครงานวิ่ง</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
   <link rel="stylesheet" href="styleregister.css">
 </head>
 <body class="page-body">
-  <div class="container">
-    <div class="card form-card">
-      <h2 class="form-title">ฟอร์มสมัครงานวิ่ง</h2>
-      <form id="registerForm">
-        <div class="form-group">
-          <label for="cid">เลขบัตรประชาชน (13 หลัก)</label>
-          <input type="text" id="cid" maxlength="13" placeholder="X-XXXX-XXXXX-XX-X" required>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">RUN</span>
+        <span>สิงห์บุรีมินิมาราธอน</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">หน้าหลัก</a>
+        <a href="register.html" class="nav-link active">สมัครวิ่ง</a>
+        <a href="list.html" class="nav-link">รายชื่อผู้สมัคร</a>
+        <a href="summary.html" class="nav-link">สรุปผล</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="form-card">
+      <h2>ฟอร์มสมัครงานวิ่ง</h2>
+      <p class="subtitle">กรอกข้อมูลส่วนตัว เลือกระยะทาง และขนาดเสื้อ</p>
+
+      <form action="#" method="post" class="register-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="idcard">เลขบัตรประชาชน</label>
+            <input id="idcard" type="text" maxlength="13" placeholder="13 หลัก">
+          </div>
+          <div class="form-group">
+            <label for="prefix">คำนำหน้า</label>
+            <select id="prefix">
+              <option>นาย</option>
+              <option>นาง</option>
+              <option>นางสาว</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-row">
-          <div class="form-group narrow">
-            <label for="prefix">คำนำหน้า</label>
-            <select id="prefix" required>
-              <option value="">เลือก</option>
-              <option value="นาย">นาย</option>
-              <option value="นาง">นาง</option>
-              <option value="นางสาว">นางสาว</option>
+          <div class="form-group">
+            <label for="fullname">ชื่อ-นามสกุล</label>
+            <input id="fullname" type="text" placeholder="กรอกชื่อ-นามสกุล">
+          </div>
+          <div class="form-group">
+            <label for="phone">เบอร์โทรศัพท์</label>
+            <input id="phone" type="tel" placeholder="08xxxxxxxx">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="shirt">ขนาดเสื้อ</label>
+            <select id="shirt">
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+              <option>2XL</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="name">ชื่อ-นามสกุล</label>
-            <input type="text" id="name" placeholder="กรุณาระบุชื่อ-นามสกุล" required>
+            <label for="distance">ระยะทาง</label>
+            <select id="distance">
+              <option>3 กิโลเมตร</option>
+              <option>5 กิโลเมตร</option>
+              <option>10 กิโลเมตร</option>
+            </select>
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="phone">เบอร์โทรศัพท์</label>
-          <input type="tel" id="phone" placeholder="กรุณากรอกเบอร์โทรศัพท์" required>
-        </div>
-
-        <div class="form-group">
-          <label for="dist">ประเภทที่สมัคร</label>
-          <select id="dist" required>
-            <option value="">-- กรุณาเลือกประเภทการวิ่ง --</option>
-            <option value="3 กิโลเมตร">3 กิโลเมตร</option>
-            <option value="5 กิโลเมตร">5 กิโลเมตร</option>
-            <option value="10 กิโลเมตร">10 กิโลเมตร</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="shirt">ขนาดเสื้อ</label>
-          <select id="shirt" required>
-            <option value="">-- กรุณาเลือกขนาดเสื้อ --</option>
-            <option value="S">S</option>
-            <option value="M">M</option>
-            <option value="L">L</option>
-            <option value="XL">XL</option>
-            <option value="2XL">2XL</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="date">วันที่สมัคร</label>
-          <input type="datetime-local" id="date" required>
-        </div>
-
-        <button type="submit" class="btn-primary">บันทึกข้อมูลการสมัคร</button>
-        <p class="form-note">* กรุณาตรวจสอบข้อมูลให้ครบถ้วนก่อนกดบันทึก</p>
+        <button type="submit" class="btn-submit">ยืนยันการสมัคร</button>
       </form>
     </div>
-  </div>
-
-  <script>
-    const SEED_DATA = [
-      { id: 1, cid: "123456789005", prefix: "นางสาว", name: "ขวัญชนก สุวรรณสวยมาก", phone: "0811111111", shirt: "M", dist: "5 กิโลเมตร", date: "2026-01-22 16:01" },
-      { id: 2, cid: "123456789020", prefix: "นางสาว", name: "ปิยนันท์ พุกมาก", phone: "0845326735", shirt: "2XL", dist: "10 กิโลเมตร", date: "2026-01-17 15:59" },
-      { id: 3, cid: "123456789103", prefix: "นาย", name: "ชนาสิน อ้อวิเศษ", phone: "0989767564", shirt: "XL", dist: "5 กิโลเมตร", date: "2026-01-29 04:37" }
-    ];
-
-    document.getElementById("registerForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const current = JSON.parse(localStorage.getItem("runners_data") || "null") || SEED_DATA;
-      current.push({
-        id: Date.now(),
-        cid: document.getElementById("cid").value.trim(),
-        prefix: document.getElementById("prefix").value,
-        name: document.getElementById("name").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        dist: document.getElementById("dist").value,
-        shirt: document.getElementById("shirt").value,
-        date: document.getElementById("date").value.replace("T", " ")
-      });
-      localStorage.setItem("runners_data", JSON.stringify(current));
-      alert("บันทึกข้อมูลเรียบร้อยแล้ว");
-      this.reset();
-    });
-  </script>
+  </main>
 </body>
 </html>

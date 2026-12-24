@@ -2,194 +2,99 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>รายชื่อผู้สมัครวิ่ง</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
   <link rel="stylesheet" href="stylelist.css">
 </head>
 <body class="page-body">
-  <div class="container">
-    <div class="card">
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">RUN</span>
+        <span>สิงห์บุรีมินิมาราธอน</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">หน้าหลัก</a>
+        <a href="register.html" class="nav-link">สมัครวิ่ง</a>
+        <a href="list.html" class="nav-link active">รายชื่อผู้สมัคร</a>
+        <a href="summary.html" class="nav-link">สรุปผล</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="header-row">
+      <h2>รายชื่อผู้สมัครวิ่ง</h2>
       <div class="toolbar">
-        <h2>รายชื่อผู้สมัครวิ่ง</h2>
-        <div class="search-bar">
-          <label for="filterDist">ค้นหาด้วย</label>
-          <select id="filterDist">
-            <option value="">-- กรุณาเลือก --</option>
-            <option value="3 กิโลเมตร">3 กิโลเมตร</option>
-            <option value="5 กิโลเมตร">5 กิโลเมตร</option>
-            <option value="10 กิโลเมตร">10 กิโลเมตร</option>
-          </select>
-          <input type="text" id="searchText" placeholder="ชื่อ หรือเลขบัตร">
-          <button type="button" class="btn-search" onclick="renderTable()">Search</button>
-          <a href="register.html" class="btn-add">+ เพิ่มผู้สมัครใหม่</a>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ลำดับ</th>
-              <th>เลขบัตรประชาชน</th>
-              <th>คำนำหน้า</th>
-              <th>ชื่อ-นามสกุล</th>
-              <th>เบอร์โทร</th>
-              <th>ขนาดเสื้อ</th>
-              <th>ประเภทระยะทาง</th>
-              <th>วันที่สมัคร</th>
-              <th>แก้ไข</th>
-              <th>ลบ</th>
-            </tr>
-          </thead>
-          <tbody id="runnerRows"></tbody>
-        </table>
+        <select class="filter-select" aria-label="ค้นหาด้วย">
+          <option>-- กรุณาเลือก --</option>
+          <option>ชื่อ</option>
+          <option>เลขบัตร</option>
+        </select>
+        <input type="text" class="search-input" placeholder="ชื่อ หรือเลขบัตร">
+        <button type="button" class="btn-search">Search</button>
+        <a href="register.html" class="btn-add">+ เพิ่มผู้สมัครใหม่</a>
       </div>
     </div>
-  </div>
 
-  <div id="editModal" class="modal-backdrop">
-    <div class="card form-card">
-      <h2>แก้ไขข้อมูลผู้สมัคร</h2>
-      <form id="editForm">
-        <input type="hidden" id="editId">
-        <div class="form-group">
-          <label for="editCid">เลขบัตรประชาชน</label>
-          <input type="text" id="editCid" maxlength="13" required>
-        </div>
-        <div class="form-row">
-          <div class="form-group narrow">
-            <label for="editPrefix">คำนำหน้า</label>
-            <select id="editPrefix" required>
-              <option value="นาย">นาย</option>
-              <option value="นาง">นาง</option>
-              <option value="นางสาว">นางสาว</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="editName">ชื่อ-นามสกุล</label>
-            <input type="text" id="editName" required>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="editPhone">เบอร์โทรศัพท์</label>
-          <input type="text" id="editPhone" required>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="editDist">ประเภทระยะทาง</label>
-            <select id="editDist" required>
-              <option value="3 กิโลเมตร">3 กิโลเมตร</option>
-              <option value="5 กิโลเมตร">5 กิโลเมตร</option>
-              <option value="10 กิโลเมตร">10 กิโลเมตร</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="editShirt">ขนาดเสื้อ</label>
-            <select id="editShirt" required>
-              <option value="S">S</option>
-              <option value="M">M</option>
-              <option value="L">L</option>
-              <option value="XL">XL</option>
-              <option value="2XL">2XL</option>
-            </select>
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button type="submit" class="btn-primary">บันทึกการแก้ไข</button>
-          <button type="button" class="btn-search" onclick="closeEdit()">ยกเลิก</button>
-        </div>
-      </form>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ลำดับ</th>
+            <th>เลขบัตรประชาชน</th>
+            <th>คำนำหน้า</th>
+            <th>ชื่อ-นามสกุล</th>
+            <th>เบอร์โทร</th>
+            <th>ขนาดเสื้อ</th>
+            <th>ประเภทระยะทาง</th>
+            <th>วันที่สมัคร</th>
+            <th>แก้ไข</th>
+            <th>ลบ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>123456789020</td>
+            <td>นางสาว</td>
+            <td>ปิยนันท์ พุกมาก</td>
+            <td>0845326735</td>
+            <td>2XL</td>
+            <td>10 กิโลเมตร</td>
+            <td>2026-01-17 15:59</td>
+            <td><span class="badge-edit">แก้ไข</span></td>
+            <td><span class="badge-del">ลบ</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>123456789103</td>
+            <td>นาย</td>
+            <td>ชนาสิน อั๋ววิเศษ</td>
+            <td>0989767564</td>
+            <td>XL</td>
+            <td>5 กิโลเมตร</td>
+            <td>2026-01-29 04:37</td>
+            <td><span class="badge-edit">แก้ไข</span></td>
+            <td><span class="badge-del">ลบ</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>2222222222222</td>
+            <td>นางสาว</td>
+            <td>อาทิตยา ภูชาญ</td>
+            <td>0941983365</td>
+            <td>S</td>
+            <td>3 กิโลเมตร</td>
+            <td>2026-12-24 12:41</td>
+            <td><span class="badge-edit">แก้ไข</span></td>
+            <td><span class="badge-del">ลบ</span></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  </div>
-
-  <script>
-    const SEED_DATA = [
-      { id: 1, cid: "123456789005", prefix: "นางสาว", name: "ขวัญชนก สุวรรณสวยมาก", phone: "0811111111", shirt: "M", dist: "5 กิโลเมตร", date: "2026-01-22 16:01" },
-      { id: 2, cid: "123456789020", prefix: "นางสาว", name: "ปิยนันท์ พุกมาก", phone: "0845326735", shirt: "2XL", dist: "10 กิโลเมตร", date: "2026-01-17 15:59" },
-      { id: 3, cid: "123456789103", prefix: "นาย", name: "ชนาสิน อ้อวิเศษ", phone: "0989767564", shirt: "XL", dist: "5 กิโลเมตร", date: "2026-01-29 04:37" }
-    ];
-
-    function getRunners() {
-      const raw = localStorage.getItem("runners_data");
-      if (!raw) {
-        localStorage.setItem("runners_data", JSON.stringify(SEED_DATA));
-        return [...SEED_DATA];
-      }
-      return JSON.parse(raw);
-    }
-
-    function saveRunners(list) {
-      localStorage.setItem("runners_data", JSON.stringify(list));
-    }
-
-    function renderTable() {
-      const dist = document.getElementById("filterDist").value;
-      const kw = document.getElementById("searchText").value.trim().toLowerCase();
-      const tbody = document.getElementById("runnerRows");
-      const list = getRunners().filter(r => {
-        const matchDist = !dist || r.dist === dist;
-        const matchKw = !kw || r.name.toLowerCase().includes(kw) || String(r.cid).includes(kw);
-        return matchDist && matchKw;
-      });
-
-      tbody.innerHTML = list.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td>${r.cid}</td>
-          <td>${r.prefix}</td>
-          <td>${r.name}</td>
-          <td>${r.phone}</td>
-          <td>${r.shirt}</td>
-          <td>${r.dist}</td>
-          <td>${r.date}</td>
-          <td><button type="button" class="btn-edit" onclick="openEdit(${r.id})">แก้ไข</button></td>
-          <td><button type="button" class="btn-del" onclick="deleteRunner(${r.id})">ลบ</button></td>
-        </tr>
-      `).join("") || `<tr><td colspan="10" style="text-align:center;">ไม่พบข้อมูล</td></tr>`;
-    }
-
-    function openEdit(id) {
-      const r = getRunners().find(item => item.id === id);
-      if (!r) return;
-      document.getElementById("editId").value = r.id;
-      document.getElementById("editCid").value = r.cid;
-      document.getElementById("editPrefix").value = r.prefix;
-      document.getElementById("editName").value = r.name;
-      document.getElementById("editPhone").value = r.phone;
-      document.getElementById("editDist").value = r.dist;
-      document.getElementById("editShirt").value = r.shirt;
-      document.getElementById("editModal").classList.add("open");
-    }
-
-    function closeEdit() {
-      document.getElementById("editModal").classList.remove("open");
-    }
-
-    document.getElementById("editForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const id = Number(document.getElementById("editId").value);
-      const list = getRunners().map(item => item.id === id ? {
-        ...item,
-        cid: document.getElementById("editCid").value.trim(),
-        prefix: document.getElementById("editPrefix").value,
-        name: document.getElementById("editName").value.trim(),
-        phone: document.getElementById("editPhone").value.trim(),
-        dist: document.getElementById("editDist").value,
-        shirt: document.getElementById("editShirt").value
-      } : item);
-      saveRunners(list);
-      closeEdit();
-      renderTable();
-    });
-
-    function deleteRunner(id) {
-      if (!confirm("ยืนยันการลบรายชื่อนี้?")) return;
-      const next = getRunners().filter(item => item.id !== id);
-      saveRunners(next);
-      renderTable();
-    }
-
-    renderTable();
-  </script>
+  </main>
 </body>
 </html>
