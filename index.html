@@ -7,34 +7,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styleindex.css">
 </head>
-<body class="shell-body">
-
+<body>
   <header class="navbar">
-    <div class="nav-title">
-      <h1>ระบบรับสมัครงานวิ่ง</h1>
-      <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+    <div class="nav-container">
+      <a href="index.html" class="brand">🏃 ระบบสมัครงานวิ่ง</a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">หน้าหลัก</a>
+        <a href="register.html" class="nav-link">สมัครวิ่ง</a>
+        <a href="list.html" class="nav-link">รายชื่อผู้สมัคร</a>
+        <a href="summary.html" class="nav-link">สรุปผล</a>
+      </nav>
     </div>
-    <nav class="menu">
-      <a href="register.html" target="contentFrame" class="nav-link active" onclick="setActive(this)">สมัครวิ่ง</a>
-      <a href="list.html" target="contentFrame" class="nav-link" onclick="setActive(this)">รายชื่อผู้สมัคร</a>
-      <a href="summary.html" target="contentFrame" class="nav-link" onclick="setActive(this)">สรุปผล</a>
-      <a href="list.html" target="contentFrame" class="nav-link" onclick="setActive(this)">จัดการสมาชิก</a>
-    </nav>
   </header>
 
-  <main class="frame-wrapper">
-    <iframe name="contentFrame" src="register.html" title="เนื้อหาหลัก" class="content-frame"></iframe>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>ยินดีต้อนรับสู่ระบบสมัครงานวิ่ง</h1>
+      <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี — เปิดรับสมัครทั้งระยะ 3 กม., 5 กม. และ 10 กม. สมัครง่าย รวดเร็ว และตรวจสอบสถานะได้ทันที</p>
+      <a href="register.html" class="btn-cta">สมัครวิ่งเลย →</a>
+    </div>
+  </section>
+
+  <main class="main-section">
+    <h2 class="section-title">เมนูการใช้งาน</h2>
+    <div class="card-grid">
+      <a href="register.html" class="menu-card">
+        <div class="card-icon">📝</div>
+        <h3>ฟอร์มสมัครงานวิ่ง</h3>
+        <p>กรอกข้อมูลส่วนตัว เลือกระยะทาง และขนาดเสื้อเพื่อลงทะเบียนเข้าร่วมงาน</p>
+      </a>
+
+      <a href="list.html" class="menu-card">
+        <div class="card-icon">📋</div>
+        <h3>รายชื่อผู้สมัคร</h3>
+        <p>ตรวจสอบรายชื่อ ประเภทการวิ่ง และข้อมูลของผู้สมัครทั้งหมดในระบบ</p>
+      </a>
+
+      <a href="summary.html" class="menu-card">
+        <div class="card-icon">📊</div>
+        <h3>แดชบอร์ดสรุปผล</h3>
+        <p>ดูภาพรวมจำนวนผู้สมัครแยกตามประเภทระยะทางการวิ่งแบบเข้าใจง่าย</p>
+      </a>
+    </div>
   </main>
 
   <footer class="footer">
-    <p>© 2026 ระบบรับสมัครงานวิ่ง · วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+    <p>© 2026 DevTeam_GitAction20 | ระบบสมัครงานวิ่งออนไลน์</p>
   </footer>
-
-  <script>
-    function setActive(el) {
-      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-      el.classList.add('active');
-    }
-  </script>
 </body>
 </html>
