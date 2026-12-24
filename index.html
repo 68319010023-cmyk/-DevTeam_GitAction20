@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบรับสมัครงานวิ่ง | วิทยาลัยอาชีวศึกษาสิงห์บุรี</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="shell-body">
+
+  <!-- แถบเมนูด้านบน (อยู่ค้างตลอดเวลา) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo">🏃‍♀️</div>
+        <div>
+          <h1>ระบบรับสมัครงานวิ่ง</h1>
+          <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี · SVC RUN 2026</p>
+        </div>
+      </div>
+      <nav class="menu">
+        <a href="register.html" target="contentFrame" class="nav-link active" onclick="setActive(this)">สมัครวิ่ง</a>
+        <a href="list.html" target="contentFrame" class="nav-link" onclick="setActive(this)">รายชื่อผู้สมัคร</a>
+        <a href="summary.html" target="contentFrame" class="nav-link" onclick="setActive(this)">สรุปผล</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- พื้นที่แสดงหน้าลูก (เปิดเว็บปุ๊บ หน้าสมัครวิ่งโผล่มาอยู่ด้วยกันทันที) -->
+  <main class="frame-wrapper">
+    <iframe name="contentFrame" src="register.html" title="เนื้อหาหลัก" class="content-frame"></iframe>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 ระบบรับสมัครงานวิ่ง · วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+  </footer>
+
+  <script>
+    function setActive(el) {
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
